@@ -11,12 +11,20 @@ to maintain. AI agents build it under rules that the repository enforces.
 ## Architecture
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+    padding: 28
+    nodeSpacing: 56
+    rankSpacing: 64
+    wrappingWidth: 400
+---
 flowchart TD
-    R["<b>One repository</b><br>Astro, content files,<br>design tokens"] --> G["<b>Release gate</b><br>10 checks on GitHub"]
-    G --> M["<b>Main site</b><br>static, Cloudflare Pages"]
-    G --> B["<b>Booking site</b><br>static, Cloudflare Pages"]
-    M -->|"Book now"| B
-    B -->|"embeds"| C["<b>Cal.com</b><br>services, availability,<br>bookings"]
+    R["<b>Monorepo</b><br>Astro, TypeScript,<br>validated YAML content"] --> G["<b>Release gate</b><br>Type checks, builds, browser tests,<br>dependency audit"]
+    G --> M["<b>Main site</b><br>Static, no third-party requests"]
+    G --> B["<b>Booking site</b><br>Static shell, separate<br>security policy"]
+    B --> C["<b>Cal.com</b><br>System of record for services,<br>availability and bookings"]
 
     classDef default fill:#D4D4D2,stroke:#D4D4D2,stroke-width:3px,color:#111111
     classDef focus fill:#2B2B2A,stroke:#F2F2F0,stroke-width:3px,color:#FFFFFF
@@ -26,9 +34,10 @@ flowchart TD
     class C external
 ```
 
-The two sites share components, content and design tokens. Each has its own
-address and security headers, so only the booking site can load Cal.com. The
-repository holds no booking data and no Cal.com API keys.
+Cloudflare Pages hosts both sites as static files. The two sites share
+components, content and design tokens. Each has its own address and security
+headers, so only the booking site can load Cal.com. The repository holds no
+booking data and no Cal.com API keys.
 
 ## Technical choices
 
@@ -43,16 +52,23 @@ repository holds no booking data and no Cal.com API keys.
 ## AI patterns
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+    padding: 28
+    nodeSpacing: 56
+    rankSpacing: 64
+    wrappingWidth: 400
+---
 flowchart TD
-    T["<b>Ticket</b><br>scope and<br>acceptance criteria"] --> I["<b>Coding agent</b><br>implements the change"]
-    I -. "hook stops" .-> X["<b>Blocked</b><br>direct push to<br>the live branch,<br>access to secret files"]
-    I --> K["<b>Check agent</b><br>runs the checks,<br>reports only failures"]
-    I --> S["<b>Standards reviewer</b><br>compares the change<br>with the project rules"]
-    I --> P["<b>Spec reviewer</b><br>compares the change<br>with the ticket"]
-    K --> H["<b>Human acceptance</b><br>walkthrough and<br>manual checks,<br>often on a phone"]
-    S --> H
+    T["<b>Ticket</b><br>Scope and acceptance criteria"] --> I["<b>Coding agent</b><br>Implementation under<br>repository rules"]
+    I --> K["<b>Check agent</b><br>Small model,<br>10 automated checks"]
+    I --> P["<b>Review agents</b><br>Separate reviews against<br>standards and specification"]
+    I -.-> X["<b>Blocked by hook</b><br>Direct push to production,<br>access to secrets"]
+    K --> H["<b>Human acceptance</b><br>Guided walkthrough,<br>tests on a real phone"]
     P --> H
-    H --> G["<b>Release gate</b>"]
+    H --> G["<b>Release gate</b><br>Full re-run of all checks<br>on GitHub"]
 
     classDef default fill:#D4D4D2,stroke:#D4D4D2,stroke-width:3px,color:#111111
     classDef frame fill:#D4D4D2,stroke:#111111,stroke-width:4px,color:#111111
