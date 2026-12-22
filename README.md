@@ -17,6 +17,13 @@ flowchart TD
     G --> B["<b>Booking site</b><br>static, Cloudflare Pages"]
     M -->|"Book now"| B
     B -->|"embeds"| C["<b>Cal.com</b><br>services, availability,<br>bookings"]
+
+    classDef default fill:#D4D4D2,stroke:#D4D4D2,stroke-width:3px,color:#111111
+    classDef focus fill:#2B2B2A,stroke:#F2F2F0,stroke-width:3px,color:#FFFFFF
+    classDef external fill:#F2F2F0,stroke:#7A7A78,stroke-width:3px,stroke-dasharray:6 4,color:#111111
+    linkStyle default stroke:#7A7A78,stroke-width:3px
+    class G focus
+    class C external
 ```
 
 The two sites share components, content and design tokens. Each has its own
@@ -37,14 +44,21 @@ repository holds no booking data and no Cal.com API keys.
 
 ```mermaid
 flowchart TD
-    T["<b>Ticket</b><br>scope and acceptance criteria"] --> I["<b>Coding agent</b><br>implements the change"]
+    T["<b>Ticket</b><br>scope and<br>acceptance criteria"] --> I["<b>Coding agent</b><br>implements the change"]
     I --> K["<b>Check agent</b><br>runs the checks,<br>reports only failures"]
     I --> S["<b>Standards reviewer</b><br>compares the change<br>with the project rules"]
     I --> P["<b>Spec reviewer</b><br>compares the change<br>with the ticket"]
-    K --> H["<b>Human acceptance</b><br>walkthrough and manual checks,<br>often on a phone"]
+    K --> H["<b>Human acceptance</b><br>walkthrough and<br>manual checks,<br>often on a phone"]
     S --> H
     P --> H
     H --> G["<b>Release gate</b>"]
+
+    classDef default fill:#D4D4D2,stroke:#D4D4D2,stroke-width:3px,color:#111111
+    classDef frame fill:#D4D4D2,stroke:#111111,stroke-width:4px,color:#111111
+    classDef focus fill:#2B2B2A,stroke:#F2F2F0,stroke-width:3px,color:#FFFFFF
+    linkStyle default stroke:#7A7A78,stroke-width:3px
+    class H focus
+    class G frame
 ```
 
 | Pattern | Implementation | Purpose |
