@@ -2,8 +2,8 @@
 
 Auri Nails is the website of a nail studio near Salzburg, in German and
 English, with online booking. It consists of two static sites and has no server
-to maintain. AI agents write the code. Automated checks, review agents and a
-person decide what goes live.
+to maintain. AI agents write most of the code. Automated checks, review agents
+and a person decide what goes live.
 
 <h3 align="center"><a href="https://aurinails.com/">💅 Visit the live site →</a></h3>
 
