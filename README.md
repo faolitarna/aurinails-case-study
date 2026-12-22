@@ -45,6 +45,7 @@ repository holds no booking data and no Cal.com API keys.
 ```mermaid
 flowchart TD
     T["<b>Ticket</b><br>scope and<br>acceptance criteria"] --> I["<b>Coding agent</b><br>implements the change"]
+    I -. "hook stops" .-> X["<b>Blocked</b><br>direct push to<br>the live branch,<br>access to secret files"]
     I --> K["<b>Check agent</b><br>runs the checks,<br>reports only failures"]
     I --> S["<b>Standards reviewer</b><br>compares the change<br>with the project rules"]
     I --> P["<b>Spec reviewer</b><br>compares the change<br>with the ticket"]
@@ -56,8 +57,10 @@ flowchart TD
     classDef default fill:#D4D4D2,stroke:#D4D4D2,stroke-width:3px,color:#111111
     classDef frame fill:#D4D4D2,stroke:#111111,stroke-width:4px,color:#111111
     classDef focus fill:#2B2B2A,stroke:#F2F2F0,stroke-width:3px,color:#FFFFFF
+    classDef special fill:#FF5F00,stroke:#FF5F00,stroke-width:3px,color:#111111
     linkStyle default stroke:#7A7A78,stroke-width:3px
     class H focus
+    class X special
     class G frame
 ```
 
